@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="DocSleuth - Local-first document forensics workbench"
+    >
+
+    <title>
+        DocSleuth | Document Forensics
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/app.css"
+    >
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">
+            DS
+        </div>
+
+        <div>
+            <div class="brand-name">
+                DocSleuth
+            </div>
+
+            <div class="brand-subtitle">
+                Document Forensics Workbench
+            </div>
+        </div>
+    </div>
+
+    <div class="status-badge">
+        <span class="status-dot"></span>
+        LOCAL ANALYSIS
+    </div>
+</header>
+
+
+<main class="shell">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            DIGITAL FORENSICS
+        </div>
+
+        <h1>
+            Investigate what your
+            <span>documents reveal.</span>
+        </h1>
+
+        <p class="hero-copy">
+            Analyze PDF and Microsoft Word documents locally.
+            Investigate metadata, security, document history,
+            internal structure and byte-level forensic evidence.
+        </p>
+
+        <div class="feature-row">
+            <span>PDF</span>
+            <span>DOC</span>
+            <span>DOCX</span>
+            <span>Local-first</span>
+            <span>No cloud upload</span>
+        </div>
+
+    </section>
+
+
+    <section class="workspace">
+
+        <div
+            id="dropZone"
+            class="drop-zone"
+        >
+            <input
+                id="fileInput"
+                type="file"
+                accept=".pdf"
+                hidden
+            >
+
+            <div class="upload-icon">
+                ↑
+            </div>
+
+            <h2>
+                Drop evidence here
+            </h2>
+
+            <p>
+                Drag and drop a PDF document
+            </p>
+
+            <button
+                id="browseButton"
+                class="primary-button"
+                type="button"
+            >
+                Select document
+            </button>
+
+            <div class="upload-note">
+                Maximum file size:
+                {{ max_upload_mb }} MB
+            </div>
+        </div>
+
+
+        <div
+            id="processing"
+            class="processing hidden"
+        >
+            <div class="scanner"></div>
+
+            <div>
+                <strong>
+                    Analyzing document...
+                </strong>
+
+                <span>
+                    Correlating forensic evidence
+                </span>
+            </div>
+        </div>
+
+
+        <div
+            id="errorBox"
+            class="error-box hidden"
+        ></div>
+
+    </section>
+
+
+    <section
+        id="results"
+        class="results hidden"
+    >
+
+        <div class="results-header">
+
+            <div>
+                <div class="eyebrow">
+                    FORENSIC CASE
+                </div>
+
+                <h2 id="caseFilename">
+                    Document
+                </h2>
+            </div>
+
+            <button
+                id="newAnalysis"
+                class="secondary-button"
+                type="button"
+            >
+                New analysis
+            </button>
+
+        </div>
+
+
+        <div
+            id="summaryCards"
+            class="summary-grid"
+        ></div>
+
+
+        <nav
+            id="tabs"
+            class="tabs"
+            aria-label="Analysis sections"
+        >
+
+            <button
+                class="tab active"
+                data-tab="overview"
+                type="button"
+            >
+                Overview
+            </button>
+
+            <button
+                class="tab"
+                data-tab="metadata"
+                type="button"
+            >
+                Metadata
+            </button>
+
+            <button
+                class="tab"
+                data-tab="security"
+                type="button"
+            >
+                Security
+            </button>
+
+                        <button
+                class="tab"
+                data-tab="authenticity"
+            >
+                Authenticity
+            </button>
+            <button
+                class="tab"
+                data-tab="threat-intel"
+            >
+                Threat Intel
+            </button>
+<button
+                class="tab"
+                data-tab="history"
+                type="button"
+            >
+                History
+            </button>
+
+            <button
+                class="tab"
+                data-tab="structure"
+                type="button"
+            >
+                Structure
+            </button>
+
+            <button
+                class="tab"
+                data-tab="objects"
+                type="button"
+            >
+                Objects
+            </button>
+            <button
+                class="tab"
+                data-tab="object-graph"
+                type="button"
+            >
+                Object Graph
+            </button>
+
+            <button
+                class="tab"
+                data-tab="links"
+                type="button"
+            >
+                Links
+            </button>
+
+            <button
+                class="tab"
+                data-tab="evidence"
+                type="button"
+            >
+                Evidence
+            </button>
+
+            <button
+                class="tab"
+                data-tab="hex"
+                type="button"
+            >
+                Hex Inspector
+            </button>
+
+            <button
+                class="tab"
+                data-tab="hashes"
+                type="button"
+            >
+                Hashes
+            </button>
+
+        </nav>
+
+
+        <div class="panel">
+
+            <section
+                id="tab-overview"
+                class="tab-panel active"
+            ></section>
+
+            <section
+                id="tab-metadata"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-security"
+                class="tab-panel"
+            ></section>
+            <section
+                id="tab-authenticity"
+                class="tab-panel"
+            ></section>
+            <section
+                id="tab-threat-intel"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-history"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-structure"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-objects"
+                class="tab-panel"
+            ></section>
+            <section
+                id="tab-object-graph"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-links"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-evidence"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-hex"
+                class="tab-panel"
+            ></section>
+
+            <section
+                id="tab-hashes"
+                class="tab-panel"
+            ></section>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <span>
+        DocSleuth
+    </span>
+
+    <span>
+        Every document leaves evidence.
+    </span>
+</footer>
+
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

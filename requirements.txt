@@ -1,0 +1,17 @@
+fastapi==0.142.1
+uvicorn==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+pypdf==6.19.0
+pymupdf==1.28.2
+pillow==12.3.0
+yara-python==4.5.4
+oletools==0.60.2
+python-magic==0.4.27
+python-multipart==0.0.32
+python-dotenv==1.2.3
+Jinja2==3.1.6
+cryptography==46.0.7
+defusedxml==0.7.1
+lxml==6.1.3
+requests==2.34.2
