@@ -681,3 +681,25 @@ Current focus:
 This project is licensed under the **MIT License**.
 
 See the `LICENSE` file for details.
+
+## macOS Build Troubleshooting
+
+When installing yara-python from source on macOS,
+use OpenSSL 3 if compilation fails with OpenSSL
+header compatibility errors.
+
+```sh
+brew install openssl@3
+
+OPENSSL3="$(brew --prefix openssl@3)"
+
+export CPPFLAGS="-I$OPENSSL3/include"
+export CFLAGS="-I$OPENSSL3/include"
+export LDFLAGS="-L$OPENSSL3/lib"
+export PKG_CONFIG_PATH="$OPENSSL3/lib/pkgconfig"
+
+python -m pip install -r requirements.txt
+```
+
+Validated on Apple Silicon with Python 3.14
+and yara-python 4.5.4.
